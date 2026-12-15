@@ -11,7 +11,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // El archivo se ha limpiado de datos de prueba para el despliegue profesional.
-        // Solo agrega aquí seeders de configuración esencial si los necesitas.
+        // El archivo a sido eliminado de datos de prueba para así poder ser lanzado a produccion
     }
 }
