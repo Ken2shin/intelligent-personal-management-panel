@@ -1,4 +1,4 @@
-# --- ETAPA 1: Compilar Assets (JS/CSS) ---
+# --- ETAPA 1: Compilar Assets donde esta el js y css ---
 FROM node:22-alpine AS assets
 WORKDIR /app
 COPY package*.json ./
@@ -43,14 +43,14 @@ COPY --from=assets /app/public/build ./public/build
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 RUN composer install --no-dev --optimize-autoloader --no-scripts
 
-# PERMISOS TOTALES: Esto elimina el error de "Permission denied" en los logs
+# PERMISOS TOTALES: Esto elimina el error de Permission denied en los logs
 RUN chmod -R 777 storage bootstrap/cache
 
 EXPOSE 80
 
 # Comando final optimizado:
 # 1. Espera a que la red se estabilice.
-# 2. Limpia la configuración para leer las nuevas variables (la IP).
+# 2. Limpia la configuración para leer las nuevas variables de la IP.
 # 3. Corre las migraciones automáticamente.
 CMD sleep 5 && \
     php artisan config:clear && \
